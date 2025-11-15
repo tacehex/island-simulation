@@ -1,16 +1,34 @@
 import island.Island;
-import island.Location;
 
 public class Main {
     public static void main(String[] args) {
-        Island island = new Island(10, 5);
+        System.out.println("🚀 ЗАПУСК СИМУЛЯЦИИ ОСТРОВА");
+        System.out.println("=============================");
+
+        // 1. Создаем остров 5x5 клеток (маленький для теста)
+        Island island = new Island(5, 5);
         System.out.println("✅ Остров создан: " + island.getWidth() + "x" + island.getHeight());
 
-        Location testLocation = island.getLocation(3, 2);
-        if (testLocation != null) {
-            System.out.println("✅ Локация создана: (" + testLocation.getX() + "," + testLocation.getY() + ")");
+        // 2. Заселяем остров
+        island.initialize();
+
+        // 3. Показываем начальную статистику
+        island.printStatistics();
+
+        // 4. Запускаем несколько циклов жизни
+        for (int day = 1; day <= 3; day++) {
+            System.out.println("📅 ДЕНЬ " + day);
+            island.runLifeCycle();
+            island.printStatistics();
+
+            // Пауза между днями
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         }
 
-        System.out.println("Базовая структура completed.");
+        System.out.println("🎉 Симуляция завершена!");
     }
 }
