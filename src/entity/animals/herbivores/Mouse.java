@@ -1,7 +1,5 @@
 package entity.animals.herbivores;
 
-import entity.plants.Plant;
-
 public class Mouse extends Herbivore {
 
     public Mouse() {

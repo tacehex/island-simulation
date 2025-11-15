@@ -3,8 +3,8 @@ package island;
 import entity.animals.Animal;
 import entity.plants.Plant;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Location {
     private final int x;
@@ -17,33 +17,39 @@ public class Location {
         this.x = x;
         this.y = y;
         this.island = island;
-        this.animals = new ArrayList<>();
-        this.plants = new ArrayList<>();
+        this.animals = new CopyOnWriteArrayList<>();
+        this.plants = new CopyOnWriteArrayList<>();
     }
 
-    public void addAnimal(Animal animal) {
-        animals.add(animal);
-        animal.setCurrentLocation(this); // Сообщаем животному, где оно находится
+    public synchronized void addAnimal(Animal animal) {
+        long sameTypeCount = animals.stream()
+                .filter(a -> a.getClass().equals(animal.getClass()))
+                .count();
+
+        if (sameTypeCount < animal.getMaxPerCell()) {
+            animals.add(animal);
+            animal.setCurrentLocation(this);
+        }
     }
 
-    public void removeAnimal(Animal animal) {
+    public synchronized void removeAnimal(Animal animal) {
         animals.remove(animal);
     }
 
-    public void addPlant(Plant plant) {
+    public synchronized void addPlant(Plant plant) {
         plants.add(plant);
     }
 
-    public void removePlant(Plant plant) {
+    public synchronized void removePlant(Plant plant) {
         plants.remove(plant);
     }
 
     public List<Animal> getAnimals() {
-        return new ArrayList<>(animals); // Возвращаем копию для безопасности
+        return new CopyOnWriteArrayList<>(animals);
     }
 
     public List<Plant> getPlants() {
-        return new ArrayList<>(plants);
+        return new CopyOnWriteArrayList<>(plants);
     }
 
     public int getX() {

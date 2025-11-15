@@ -19,12 +19,20 @@ public abstract class Animal {
     public abstract boolean eat();
     public abstract void reproduce();
 
-    public void setCurrentLocation(Location location) {
+    public synchronized void setCurrentLocation(Location location) {
         this.currentLocation = location;
+    }
+
+    public synchronized Location getCurrentLocation() {
+        return currentLocation;
     }
 
     public double getWeight() {
         return weight;
+    }
+
+    public int getMaxPerCell() {
+        return maxPerCell;
     }
 
     public void move() {
@@ -81,7 +89,7 @@ public abstract class Animal {
                 .filter(animal -> animal.getClass().equals(this.getClass()))
                 .count();
 
-        return sameTypeCount < maxPerCell;
+        return sameTypeCount < getMaxPerCell(); // Используем геттер!
     }
 
     // универсальная проверка возможности съесть другое животное
@@ -146,11 +154,11 @@ public abstract class Animal {
         }
     }
 
-    public boolean isAlive() {
+    public synchronized boolean isAlive() {
         return isAlive;
     }
 
-    protected void die() {
+    protected synchronized void die() {
         this.isAlive = false;
         if (currentLocation != null) {
             currentLocation.removeAnimal(this);

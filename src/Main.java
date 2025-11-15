@@ -1,34 +1,43 @@
+import config.SimulationSettings;
 import island.Island;
+import service.SimulationManager;
+
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("🚀 ЗАПУСК СИМУЛЯЦИИ ОСТРОВА");
-        System.out.println("=============================");
+        System.out.println("🚀 ЗАПУСК МНОГОПОТОЧНОЙ СИМУЛЯЦИИ ОСТРОВА");
+        System.out.println("===========================================");
 
-        // 1. Создаем остров 5x5 клеток (маленький для теста)
-        Island island = new Island(5, 5);
-        System.out.println("✅ Остров создан: " + island.getWidth() + "x" + island.getHeight());
+        // Создаем остров
+        Island island = new Island(SimulationSettings.ISLAND_WIDTH, SimulationSettings.ISLAND_HEIGHT);
 
-        // 2. Заселяем остров
-        island.initialize();
+        // Создаем менеджер симуляции
+        SimulationManager simulationManager = new SimulationManager(island);
 
-        // 3. Показываем начальную статистику
-        island.printStatistics();
+        // Запускаем симуляцию
+        simulationManager.startSimulation();
 
-        // 4. Запускаем несколько циклов жизни
-        for (int day = 1; day <= 3; day++) {
-            System.out.println("📅 ДЕНЬ " + day);
-            island.runLifeCycle();
-            island.printStatistics();
+        // Добавляем управление с клавиатуры
+        addShutdownHook(simulationManager);
+        waitForUserStop(simulationManager);
+    }
 
-            // Пауза между днями
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        }
+    private static void addShutdownHook(SimulationManager simulationManager) {
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            System.out.println("\n🔚 Завершение работы...");
+            simulationManager.stopSimulation();
+        }));
+    }
 
+    private static void waitForUserStop(SimulationManager simulationManager) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("\n⏎ Нажмите Enter для остановки симуляции...");
+
+        scanner.nextLine(); // Ждем нажатия Enter
+        scanner.close();
+
+        simulationManager.stopSimulation();
         System.out.println("🎉 Симуляция завершена!");
     }
 }
