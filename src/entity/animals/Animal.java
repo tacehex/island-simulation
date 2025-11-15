@@ -140,18 +140,29 @@ public abstract class Animal {
         return false;
     }
 
-    // Вспомогательный метод для эмодзи
     protected String getEmoji() {
         String className = this.getClass().getSimpleName();
-        switch (className) {
-            case "Wolf": return "🐺";
-            case "Fox": return "🦊";
-            case "Eagle": return "🦅";
-            case "Rabbit": return "🐇";
-            case "Mouse": return "🐁";
-            case "Duck": return "🦆";
-            default: return "🐾";
-        }
+        return switch (className) {
+            // Хищники
+            case "Wolf" -> "🐺";
+            case "Fox" -> "🦊";
+            case "Eagle" -> "🦅";
+            case "Bear" -> "🐻";
+            case "BoaConstrictor" -> "🐍";
+
+            // Травоядные
+            case "Rabbit" -> "🐇";
+            case "Mouse" -> "🐁";
+            case "Duck" -> "🦆";
+            case "Horse" -> "🐎";
+            case "Deer" -> "🦌";
+            case "Goat" -> "🐐";
+            case "Sheep" -> "🐑";
+            case "Boar" -> "🐗";
+            case "Buffalo" -> "🐃";
+            case "Caterpillar" -> "🐛";
+            default -> "🐾";
+        };
     }
 
     public synchronized boolean isAlive() {

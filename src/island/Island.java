@@ -1,11 +1,7 @@
 package island;
 
-import entity.animals.herbivores.Duck;
-import entity.animals.herbivores.Mouse;
-import entity.animals.herbivores.Rabbit;
-import entity.animals.predators.Eagle;
-import entity.animals.predators.Fox;
-import entity.animals.predators.Wolf;
+import entity.animals.herbivores.*;
+import entity.animals.predators.*;
 import entity.plants.Plant;
 
 import java.util.HashMap;
@@ -37,34 +33,51 @@ public class Island {
         // Добавляем растения в каждую клетку
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                // Добавляем 2-3 растения в каждую клетку
                 locations[x][y].addPlant(new Plant());
                 locations[x][y].addPlant(new Plant());
             }
         }
         System.out.println("✅ Растения добавлены во все клетки");
 
-        // Добавляем животных в разные клетки для разнообразия
+        initializeAnimals();
+    }
+
+    private void initializeAnimals() {
+        // Центральная клетка - хищники и крупные животные
         Location center = getLocation(width / 2, height / 2);
         if (center != null) {
             center.addAnimal(new Wolf());
-            center.addAnimal(new Rabbit());
-            center.addAnimal(new Rabbit());
-            center.addAnimal(new Mouse());
-            System.out.println("✅ Животные добавлены в центральную клетку");
+            center.addAnimal(new Bear());
+            center.addAnimal(new Horse());
+            center.addAnimal(new Deer());
+            center.addAnimal(new Buffalo());
         }
 
-        // Добавляем в другие клетки
+        // Левая клетка - мелкие животные
+        Location left = getLocation(width / 2 - 1, height / 2);
+        if (left != null) {
+            left.addAnimal(new Fox());
+            left.addAnimal(new Rabbit());
+            left.addAnimal(new Rabbit());
+            left.addAnimal(new Mouse());
+            left.addAnimal(new Mouse());
+            left.addAnimal(new Caterpillar());
+        }
+
+        // Правая клетка - птицы и другие
         Location right = getLocation(width / 2 + 1, height / 2);
         if (right != null) {
-            right.addAnimal(new Fox());
             right.addAnimal(new Eagle());
+            right.addAnimal(new BoaConstrictor());
             right.addAnimal(new Duck());
-            System.out.println("✅ Животные добавлены в правую клетку");
+            right.addAnimal(new Goat());
+            right.addAnimal(new Sheep());
+            right.addAnimal(new Boar());
         }
+
+        System.out.println("✅ Все животные добавлены на остров");
     }
 
-    // ОБНОВЛЕННЫЙ МЕТОД статистики
     public void printStatistics() {
         int totalAnimals = 0;
         int totalPlants = 0;
@@ -97,42 +110,25 @@ public class Island {
         System.out.println("============================\n");
     }
 
-    // Вспомогательный метод для эмодзи
     private String getAnimalEmoji(String animalType) {
-        switch (animalType) {
-            case "Wolf":
-                return "🐺";
-            case "Fox":
-                return "🦊";
-            case "Eagle":
-                return "🦅";
-            case "Rabbit":
-                return "🐇";
-            case "Mouse":
-                return "🐁";
-            case "Duck":
-                return "🦆";
-            default:
-                return "🐾";
-        }
-    }
-
-    public void runLifeCycle() {
-        System.out.println("\n🔄 ЗАПУСК ЦИКЛА ЖИЗНИ");
-
-        // Собираем всех животных со всего острова
-        for (int x = 0; x < width; x++) {
-            for (int y = 0; y < height; y++) {
-                var animals = locations[x][y].getAnimals();
-                for (var animal : animals) {
-                    if (animal.isAlive()) {
-                        animal.eat();
-                        animal.move();
-                        animal.reproduce();
-                    }
-                }
-            }
-        }
+        return switch (animalType) {
+            case "Wolf" -> "🐺";
+            case "Fox" -> "🦊";
+            case "Eagle" -> "🦅";
+            case "Bear" -> "🐻";
+            case "BoaConstrictor" -> "🐍";
+            case "Rabbit" -> "🐇";
+            case "Mouse" -> "🐁";
+            case "Duck" -> "🦆";
+            case "Horse" -> "🐎";
+            case "Deer" -> "🦌";
+            case "Goat" -> "🐐";
+            case "Sheep" -> "🐑";
+            case "Boar" -> "🐗";
+            case "Buffalo" -> "🐃";
+            case "Caterpillar" -> "🐛";
+            default -> "🐾";
+        };
     }
 
     public Location getLocation(int x, int y) {

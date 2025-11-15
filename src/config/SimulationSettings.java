@@ -1,20 +1,14 @@
-// src/config/SimulationSettings.java (ОБНОВЛЕННЫЙ)
 package config;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
-/**
- * КЛАСС ДЛЯ ХРАНЕНИЯ ВСЕХ НАСТРОЕК СИМУЛЯЦИИ
- */
 public class SimulationSettings {
 
-    // Размеры острова
     public static final int ISLAND_WIDTH = 10;
     public static final int ISLAND_HEIGHT = 5;
 
-    // Полная таблица вероятностей поедания (согласно заданию)
     public static final Map<String, Map<String, Integer>> EAT_PROBABILITY = new HashMap<>();
 
     static {
@@ -22,7 +16,6 @@ public class SimulationSettings {
     }
 
     private static void initializeFullEatProbability() {
-        // ВОЛК
         Map<String, Integer> wolfDiet = new HashMap<>();
         wolfDiet.put("Horse", 10);
         wolfDiet.put("Deer", 15);
@@ -35,7 +28,13 @@ public class SimulationSettings {
         wolfDiet.put("Duck", 40);
         EAT_PROBABILITY.put("Wolf", wolfDiet);
 
-        // ЛИСА
+        Map<String, Integer> boaDiet = new HashMap<>();
+        boaDiet.put("Fox", 15);
+        boaDiet.put("Rabbit", 20);
+        boaDiet.put("Mouse", 40);
+        boaDiet.put("Duck", 10);
+        EAT_PROBABILITY.put("BoaConstrictor", boaDiet);
+
         Map<String, Integer> foxDiet = new HashMap<>();
         foxDiet.put("Rabbit", 70);
         foxDiet.put("Mouse", 90);
@@ -43,17 +42,8 @@ public class SimulationSettings {
         foxDiet.put("Caterpillar", 40);
         EAT_PROBABILITY.put("Fox", foxDiet);
 
-        // ОРЕЛ
-        Map<String, Integer> eagleDiet = new HashMap<>();
-        eagleDiet.put("Fox", 10);
-        eagleDiet.put("Rabbit", 90);
-        eagleDiet.put("Mouse", 90);
-        eagleDiet.put("Duck", 80);
-        EAT_PROBABILITY.put("Eagle", eagleDiet);
-
-        // МЕДВЕДЬ (пока не реализован, но для будущего)
         Map<String, Integer> bearDiet = new HashMap<>();
-        bearDiet.put("Boaconstrictor", 80);
+        bearDiet.put("BoaConstrictor", 80);
         bearDiet.put("Horse", 40);
         bearDiet.put("Deer", 80);
         bearDiet.put("Rabbit", 80);
@@ -65,28 +55,24 @@ public class SimulationSettings {
         bearDiet.put("Duck", 10);
         EAT_PROBABILITY.put("Bear", bearDiet);
 
-        // УДАВ (пока не реализован)
-        Map<String, Integer> boaDiet = new HashMap<>();
-        boaDiet.put("Fox", 15);
-        boaDiet.put("Rabbit", 20);
-        boaDiet.put("Mouse", 40);
-        boaDiet.put("Duck", 10);
-        EAT_PROBABILITY.put("Boaconstrictor", boaDiet);
+        Map<String, Integer> eagleDiet = new HashMap<>();
+        eagleDiet.put("Fox", 10);
+        eagleDiet.put("Rabbit", 90);
+        eagleDiet.put("Mouse", 90);
+        eagleDiet.put("Duck", 80);
+        EAT_PROBABILITY.put("Eagle", eagleDiet);
 
-        // ТРАВОЯДНЫЕ (едят растения с вероятностью 100%)
         Map<String, Integer> plantEaters = new HashMap<>();
         plantEaters.put("Plant", 100);
-        EAT_PROBABILITY.put("Rabbit", plantEaters);
-        EAT_PROBABILITY.put("Mouse", plantEaters);
-        EAT_PROBABILITY.put("Duck", plantEaters);
+
         EAT_PROBABILITY.put("Horse", plantEaters);
         EAT_PROBABILITY.put("Deer", plantEaters);
+        EAT_PROBABILITY.put("Rabbit", plantEaters);
         EAT_PROBABILITY.put("Goat", plantEaters);
         EAT_PROBABILITY.put("Sheep", plantEaters);
-        EAT_PROBABILITY.put("Boar", plantEaters);
         EAT_PROBABILITY.put("Buffalo", plantEaters);
+        EAT_PROBABILITY.put("Caterpillar", plantEaters);
 
-        // ОСОБЫЕ СЛУЧАИ
         Map<String, Integer> mouseSpecial = new HashMap<>();
         mouseSpecial.put("Plant", 100);
         mouseSpecial.put("Caterpillar", 90);
