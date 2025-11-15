@@ -13,17 +13,8 @@ public class Fox extends Predator {
 
     @Override
     public boolean eat() {
-        System.out.println("🦊 Лиса ищет еду...");
-        var animals = currentLocation.getAnimals();
-        for (var animal : animals) {
-            if (animal != this && canEat(animal)) {
-                currentLocation.removeAnimal(animal);
-                System.out.println("🦊 Лиса съела " + animal.getClass().getSimpleName());
-                return true;
-            }
-        }
-        System.out.println("🦊 Лиса не нашла подходящей еды");
-        return false;
+        System.out.println(getEmoji() + " Лиса ищет еду...");
+        return findAndEatFood();
     }
 
     private boolean canEat(Animal animal) {

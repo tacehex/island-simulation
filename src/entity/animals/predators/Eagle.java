@@ -13,17 +13,8 @@ public class Eagle extends Predator {
 
     @Override
     public boolean eat() {
-        System.out.println("🦅 Орел ищет добычу...");
-        var animals = currentLocation.getAnimals();
-        for (var animal : animals) {
-            if (animal != this && canEat(animal)) {
-                currentLocation.removeAnimal(animal);
-                System.out.println("🦅 Орел поймал " + animal.getClass().getSimpleName());
-                return true;
-            }
-        }
-        System.out.println("🦅 Орел не нашел добычи");
-        return false;
+        System.out.println(getEmoji() + " Орёл ищет еду...");
+        return findAndEatFood();
     }
 
     private boolean canEat(Animal animal) {

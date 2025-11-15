@@ -13,16 +13,8 @@ public class Rabbit extends Herbivore {
 
     @Override
     public boolean eat() {
-        System.out.println("🐇 Кролик ищет растения...");
-        var plants = currentLocation.getPlants();
-        if (!plants.isEmpty()) {
-            Plant plant = plants.get(0);
-            currentLocation.removePlant(plant);
-            System.out.println("🐇 Кролик съел растение");
-            return true;
-        }
-        System.out.println("🐇 Кролик не нашел растений");
-        return false;
+        System.out.println(getEmoji() + " Кролик ищет растения...");
+        return findAndEatFood();
     }
 
     @Override

@@ -11,10 +11,12 @@ public class Location {
     private final int y;
     private final List<Animal> animals;
     private final List<Plant> plants;
+    private final Island island;
 
-    public Location(int x, int y) {
+    public Location(int x, int y, Island island) {
         this.x = x;
         this.y = y;
+        this.island = island;
         this.animals = new ArrayList<>();
         this.plants = new ArrayList<>();
     }
@@ -50,5 +52,9 @@ public class Location {
 
     public int getY() {
         return y;
+    }
+
+    public Island getIsland() {
+        return island;
     }
 }

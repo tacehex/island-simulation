@@ -26,12 +26,11 @@ public class Island {
     private void initializeLocations() {
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                locations[x][y] = new Location(x, y);
+                locations[x][y] = new Location(x, y, this);
             }
         }
     }
 
-    // ОБНОВЛЕННЫЙ МЕТОД инициализации
     public void initialize() {
         System.out.println("🌱 Заселяем остров...");
 

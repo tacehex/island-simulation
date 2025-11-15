@@ -11,25 +11,14 @@ public class Wolf extends Predator {
 
     @Override
     public boolean eat() {
-        System.out.println("🐺 Волк ищет еду...");
-        // Пока простая логика - волк ест любого, кто не волк
-        var animals = currentLocation.getAnimals();
-        for (var animal : animals) {
-            if (animal != this && !(animal instanceof Wolf)) {
-                currentLocation.removeAnimal(animal);
-                System.out.println("🐺 Волк съел " + animal.getClass().getSimpleName());
-                return true;
-            }
-        }
-        System.out.println("🐺 Волк не нашел еды");
-        return false;
+        System.out.println(getEmoji() + " Волк ищет еду...");
+        return findAndEatFood();
     }
 
     @Override
     public void move() {
         System.out.println("🐺 Волк перемещается из (" +
                 currentLocation.getX() + "," + currentLocation.getY() + ")");
-        // Пока простое перемещение - в будущем добавим логику
     }
 
     @Override

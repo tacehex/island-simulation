@@ -13,29 +13,8 @@ public class Mouse extends Herbivore {
 
     @Override
     public boolean eat() {
-        System.out.println("🐁 Мышь ищет еду...");
-
-        // Сначала попробуем найти растения
-        var plants = currentLocation.getPlants();
-        if (!plants.isEmpty()) {
-            Plant plant = plants.get(0);
-            currentLocation.removePlant(plant);
-            System.out.println("🐁 Мышь съела растение");
-            return true;
-        }
-
-        // Если растений нет, может съесть гусеницу
-        var animals = currentLocation.getAnimals();
-        for (var animal : animals) {
-            if (animal != this && animal.getClass().getSimpleName().equals("Caterpillar")) {
-                currentLocation.removeAnimal(animal);
-                System.out.println("🐁 Мышь съела гусеницу");
-                return true;
-            }
-        }
-
-        System.out.println("🐁 Мышь не нашла еды");
-        return false;
+        System.out.println(getEmoji() + " Мышь ищет еду...");
+        return findAndEatFood();
     }
 
     @Override
